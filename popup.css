@@ -1,0 +1,365 @@
+:root {
+    color-scheme: light dark;
+
+    /* Material 3 Typography Tokens */
+    --md-ref-typeface-brand:
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+    --md-ref-typeface-plain:
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        sans-serif;
+
+    /* Material 3 System Color Tokens (Light / Dark) */
+    --md-sys-color-primary: light-dark(#1a73e8, #a8c7fa);
+    --md-sys-color-on-primary: light-dark(#ffffff, #062e6f);
+    --md-sys-color-primary-container: light-dark(#d3e3fd, #0842a0);
+    --md-sys-color-on-primary-container: light-dark(#041e49, #d3e3fd);
+    --md-sys-color-secondary-container: light-dark(#e8f0fe, #283344);
+    --md-sys-color-on-secondary-container: light-dark(#174ea6, #c2e7ff);
+    --md-sys-color-surface: light-dark(#ffffff, #1b1b1f);
+    --md-sys-color-surface-container-low: light-dark(#f8f9fa, #212226);
+    --md-sys-color-surface-container: light-dark(#f1f3f4, #28292e);
+    --md-sys-color-surface-container-high: light-dark(#e8eaed, #303136);
+    --md-sys-color-on-surface: light-dark(#1f1f1f, #e3e3e3);
+    --md-sys-color-on-surface-variant: light-dark(#444746, #c4c7c5);
+    --md-sys-color-outline: light-dark(#747775, #8e918f);
+    --md-sys-color-outline-variant: light-dark(#e0e2e0, #444746);
+
+    /* Material 3 Shape Tokens */
+    --md-sys-shape-corner-small: 6px;
+    --md-sys-shape-corner-medium: 10px;
+    --md-sys-shape-corner-full: 9999px;
+
+    /* Chevron SVG mask (pointing down for open state) */
+    --chevron-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z'/></svg>");
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 400px;
+    max-width: 400px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--md-ref-typeface-plain);
+    max-height: 540px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 12px 8px;
+    flex-shrink: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#copy-btn,
+#refresh-btn {
+    --md-filled-icon-button-container-width: 36px;
+    --md-filled-icon-button-container-height: 36px;
+    --md-filled-icon-button-icon-size: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #refresh-btn.refreshing svg {
+        animation: spin 0.5s linear infinite;
+    }
+}
+
+@keyframes spin {
+    from {
+        rotate: 0deg;
+    }
+    to {
+        rotate: 360deg;
+    }
+}
+
+.search-bar {
+    width: 100%;
+    padding: 0 12px 12px;
+    flex-shrink: 0;
+}
+
+#search-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    --md-outlined-text-field-top-space: 8px;
+    --md-outlined-text-field-bottom-space: 8px;
+    --md-outlined-text-field-container-shape: 20px;
+    --md-outlined-text-field-leading-space: 12px;
+    --md-outlined-text-field-trailing-space: 8px;
+}
+
+#clear-search-btn {
+    --md-icon-button-state-layer-height: 32px;
+    --md-icon-button-state-layer-width: 32px;
+}
+
+#clear-search-btn[hidden] {
+    display: none;
+}
+
+.empty-state {
+    padding: 24px 12px;
+    text-align: center;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+#status {
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: right;
+}
+
+#tab-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Shared details/summary accordion mechanics */
+details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+details:not([open])::details-content {
+    block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+        transition:
+            block-size 0.25s cubic-bezier(0.2, 0, 0, 1),
+            content-visibility 0.25s cubic-bezier(0.2, 0, 0, 1),
+            display 0.25s cubic-bezier(0.2, 0, 0, 1);
+        transition-behavior: allow-discrete;
+    }
+}
+
+summary {
+    position: relative;
+    overflow: hidden;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::before {
+    content: "";
+    inline-size: 18px;
+    block-size: 18px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--chevron-mask) no-repeat center / contain;
+    rotate: -90deg;
+}
+
+summary:dir(rtl)::before {
+    rotate: 90deg;
+}
+
+details[open] > summary::before {
+    rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    summary::before {
+        transition: rotate 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+}
+
+/* Level 1: Window Accordion Card */
+.window-accordion {
+    flex-shrink: 0;
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+}
+
+.window-summary {
+    padding: 10px 12px;
+    color: var(--md-sys-color-on-surface);
+}
+
+.window-summary::before {
+    color: var(--md-sys-color-primary);
+}
+
+.window-label {
+    font-weight: 600;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    padding: 1px 8px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    white-space: nowrap;
+}
+
+.badge-current {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.count-badge {
+    margin-inline-start: auto;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+    background-color: var(--md-sys-color-surface-container-high);
+    padding: 1px 7px;
+    border-radius: var(--md-sys-shape-corner-full);
+    white-space: nowrap;
+}
+
+.window-body {
+    padding: 4px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Level 2: Tab Group Accordion */
+.group-accordion {
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+.group-summary {
+    padding: 6px 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.group-summary::before {
+    inline-size: 16px;
+    block-size: 16px;
+}
+
+.group-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.group-pill-pinned {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.group-pill-icon {
+    flex-shrink: 0;
+}
+
+/* Chrome Tab Group Colors (Light / Dark) */
+.group-pill[data-color="grey"] { background-color: light-dark(#dadce0, #3c4043); }
+.group-pill[data-color="blue"] { background-color: light-dark(#aecbfa, #1e3a5f); }
+.group-pill[data-color="red"] { background-color: light-dark(#f6aea9, #5c2b29); }
+.group-pill[data-color="yellow"] { background-color: light-dark(#fde293, #524214); }
+.group-pill[data-color="green"] { background-color: light-dark(#a8dab5, #1e4620); }
+.group-pill[data-color="pink"] { background-color: light-dark(#fdcfe8, #5c2442); }
+.group-pill[data-color="purple"] { background-color: light-dark(#d7aefb, #3e245c); }
+.group-pill[data-color="cyan"] { background-color: light-dark(#cbf0f8, #184a54); }
+.group-pill[data-color="orange"] { background-color: light-dark(#fdc69c, #5c3718); }
+
+/* Tab List inside Group */
+.tab-ul {
+    list-style: none;
+    margin: 2px 0 4px 15px;
+    padding: 0 0 0 8px;
+    border-left: 2px solid var(--md-sys-color-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tab-ul-pinned {
+    border-left-color: var(--md-sys-color-primary);
+}
+
+.tab-ul[data-color="grey"] { border-left-color: light-dark(#dadce0, #9aa0a6); }
+.tab-ul[data-color="blue"] { border-left-color: light-dark(#aecbfa, #8ab4f8); }
+.tab-ul[data-color="red"] { border-left-color: light-dark(#f6aea9, #f28b82); }
+.tab-ul[data-color="yellow"] { border-left-color: light-dark(#fde293, #fdd663); }
+.tab-ul[data-color="green"] { border-left-color: light-dark(#a8dab5, #81c995); }
+.tab-ul[data-color="pink"] { border-left-color: light-dark(#fdcfe8, #ff8bcb); }
+.tab-ul[data-color="purple"] { border-left-color: light-dark(#d7aefb, #c58af9); }
+.tab-ul[data-color="cyan"] { border-left-color: light-dark(#cbf0f8, #78d9ec); }
+.tab-ul[data-color="orange"] { border-left-color: light-dark(#fdc69c, #fcad70); }
+
+.tab-link {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+}
+
+.tab-link:hover {
+    color: var(--md-sys-color-primary);
+}
+
+.favicon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.tab-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

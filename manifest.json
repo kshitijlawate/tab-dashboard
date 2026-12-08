@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Open Tabs",
+  "version": "1.1",
+  "description": "Copies all open tab titles and URLs grouped by window and tab group.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "favicon",
+    "windows"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
